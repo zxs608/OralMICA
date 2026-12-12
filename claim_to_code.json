@@ -1,0 +1,735 @@
+{
+  "title": "Separating inflammatory from malignant oral ulceration through meta-learned contrastive image-text alignment",
+  "source_sha256": "2f15afb22e0742ccbb2e0cb19459cbb3ec72b31616cfe9249c806ccb79fd7778",
+  "pages": 24,
+  "setting_source": "Extended Data Table 1 and Methods pp. 12–15",
+  "configuration": {
+    "published": {
+      "temperature": 0.07,
+      "shots": 10,
+      "episodes": 5,
+      "adjustment": 384,
+      "batch": 96,
+      "learning_rate": 0.0003,
+      "decay": 0.02,
+      "calibration": 260,
+      "lower": 0.2,
+      "upper": 0.55,
+      "alpha": 0.05,
+      "bootstrap": 2000
+    },
+    "engineering": {
+      "side": 224,
+      "width": 32,
+      "inner_rate": 0.1,
+      "inner_steps": 1,
+      "alignment_weight": 1.0,
+      "seed": 173,
+      "pretrain_epochs": 1,
+      "mode": "paired",
+      "precision": "float32",
+      "workers": 0,
+      "pretrain": true
+    }
+  },
+  "claims": [
+    {
+      "page": 10,
+      "anchor": "22,684 ulcer records",
+      "claim": "Screening flow and exclusions",
+      "implementation": [
+        {
+          "file": "code/case_mix.py",
+          "symbol": "screening",
+          "start": 131,
+          "end": 173
+        },
+        {
+          "file": "code/registry.py",
+          "symbol": "parse",
+          "start": 214,
+          "end": 265
+        }
+      ],
+      "qualification": "Operational flags and exclusion priority are engineering choices. No patient records supplied."
+    },
+    {
+      "page": 11,
+      "anchor": "2,776",
+      "claim": "Development 2776 and internal 694 at A–D, held 748 at E–F and external 918",
+      "implementation": [
+        {
+          "file": "code/registry.py",
+          "symbol": "check_partition",
+          "start": 142,
+          "end": 158
+        },
+        {
+          "file": "code/registry.py",
+          "symbol": "Registry",
+          "start": 293,
+          "end": 423
+        },
+        {
+          "file": "code/registry.py",
+          "symbol": "Registry.audit",
+          "start": 398,
+          "end": 423
+        }
+      ],
+      "qualification": "Consume explicit split definitions. No random substitute for the unavailable fifth. Counts are audited rather than enforced on partial registries."
+    },
+    {
+      "page": 11,
+      "anchor": "two reviewers",
+      "claim": "Resolution, histology and distinct dysplasia label",
+      "implementation": [
+        {
+          "file": "code/registry.py",
+          "symbol": "reference",
+          "start": 131,
+          "end": 139
+        },
+        {
+          "file": "code/readers.py",
+          "symbol": "agreement",
+          "start": 218,
+          "end": 237
+        }
+      ],
+      "qualification": "Dysplasia is retained outside the binary objective. Twelve months is a median. No learned third-label or clinical safety claim."
+    },
+    {
+      "page": 11,
+      "anchor": "nine structured questions",
+      "claim": "Nine fields without free text or imputation",
+      "implementation": [
+        {
+          "file": "code/registry.py",
+          "symbol": "history",
+          "start": 117,
+          "end": 128
+        },
+        {
+          "file": "code/episodes.py",
+          "symbol": "encode",
+          "start": 23,
+          "end": 37
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "Questions",
+          "start": 76,
+          "end": 96
+        },
+        {
+          "file": "code/evaluation.py",
+          "symbol": "flow_summary",
+          "start": 197,
+          "end": 222
+        }
+      ],
+      "qualification": "Engineering choices include vocabulary, transformations, field projections, universal abstention on missing input and supplied quality flags."
+    },
+    {
+      "page": 12,
+      "anchor": "46,120",
+      "claim": "Unlabelled image pretraining before paired fitting",
+      "implementation": [
+        {
+          "file": "code/episodes.py",
+          "symbol": "Views",
+          "start": 79,
+          "end": 97
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "view_loss",
+          "start": 21,
+          "end": 31
+        },
+        {
+          "file": "code/fitting.py",
+          "symbol": "Training.pretrain_epoch",
+          "start": 160,
+          "end": 200
+        }
+      ],
+      "qualification": "The same paragraph mentions six hospitals and restricts encoder contributions to four. Exclude E–F. Two-view contrastive pretraining, residual camera, one epoch and augmentations are defaults."
+    },
+    {
+      "page": 12,
+      "anchor": "symmetric contrastive loss",
+      "claim": "Equation (1), mean bidirectional cross entropy with matched diagonal and temperature 0.07",
+      "implementation": [
+        {
+          "file": "code/alignment.py",
+          "symbol": "symmetric",
+          "start": 11,
+          "end": 18
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "Alignment.objective",
+          "start": 158,
+          "end": 168
+        }
+      ],
+      "qualification": "Normalized projections are an engineering choice. The auxiliary binary head and additive unit-weight label loss are unspecified."
+    },
+    {
+      "page": 12,
+      "anchor": "another hospital",
+      "claim": "Balanced cross-site support and query with an adjustment applied to both modalities",
+      "implementation": [
+        {
+          "file": "code/episodes.py",
+          "symbol": "HospitalSampler.episode",
+          "start": 215,
+          "end": 227
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "adjust",
+          "start": 110,
+          "end": 112
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "Alignment.adapt",
+          "start": 170,
+          "end": 184
+        }
+      ],
+      "qualification": "Default differentiable inner SGD step at 0.1. Shared affine scale and shift on 192 dimensions. Joint outer AdamW, fixed learning rate, no accumulation, scheduler, clipping or EMA."
+    },
+    {
+      "page": 18,
+      "anchor": "Episodes per setting",
+      "claim": "Extended Data Table 1, eight selected settings and search ranges",
+      "implementation": [
+        {
+          "file": "code/protocol.py",
+          "symbol": "Published",
+          "start": 36,
+          "end": 48
+        },
+        {
+          "file": "code/protocol.py",
+          "symbol": "Plan.in_search",
+          "start": 112,
+          "end": 116
+        },
+        {
+          "file": "code/fitting.py",
+          "symbol": "Training.step",
+          "start": 202,
+          "end": 235
+        },
+        {
+          "file": "code/trials.py",
+          "symbol": "search",
+          "start": 164,
+          "end": 178
+        }
+      ],
+      "qualification": "Batch means query pairs. Five episodes mean five updates. Grid points, cross-validation and macro-AUC ranking are engineering choices. Search was not repeated on study data."
+    },
+    {
+      "page": 4,
+      "anchor": "0, 1, 5, 10",
+      "claim": "Adaptation counts and comparison with reweighting and full retraining",
+      "implementation": [
+        {
+          "file": "code/evaluation.py",
+          "symbol": "Study.adaptation_curve",
+          "start": 329,
+          "end": 343
+        },
+        {
+          "file": "code/evaluation.py",
+          "symbol": "Study.adjustment",
+          "start": 252,
+          "end": 264
+        },
+        {
+          "file": "code/transfer.py",
+          "symbol": "full_comparison",
+          "start": 127,
+          "end": 138
+        },
+        {
+          "file": "code/calibration.py",
+          "symbol": "recovery",
+          "start": 202,
+          "end": 204
+        }
+      ],
+      "qualification": "Fixed support reservoir, marginal prior shift and independent future test after one additional epoch are defaults. No independent split specified for the 748 comparator."
+    },
+    {
+      "page": 4,
+      "anchor": "simple fusion",
+      "claim": "Channel ablations, alignment and episode removal",
+      "implementation": [
+        {
+          "file": "code/trials.py",
+          "symbol": "variants",
+          "start": 19,
+          "end": 23
+        },
+        {
+          "file": "code/trials.py",
+          "symbol": "ablations",
+          "start": 74,
+          "end": 97
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "Alignment.channels",
+          "start": 136,
+          "end": 143
+        }
+      ],
+      "qualification": "Fusion is concatenation. Non-episodic modes use pooled balanced batches. Exact ablation architectures unavailable."
+    },
+    {
+      "page": 4,
+      "anchor": "disagree",
+      "claim": "Comparison within channel agreement strata",
+      "implementation": [
+        {
+          "file": "code/evaluation.py",
+          "symbol": "disagreement",
+          "start": 137,
+          "end": 158
+        },
+        {
+          "file": "code/evaluation.py",
+          "symbol": "individual_fields",
+          "start": 161,
+          "end": 178
+        },
+        {
+          "file": "code/transfer.py",
+          "symbol": "concordance_by_site",
+          "start": 141,
+          "end": 153
+        }
+      ],
+      "qualification": "Use lower cut for each modality. AUC is undefined for cancer-only strata. No prosthesis variable is among the nine inputs."
+    },
+    {
+      "page": 13,
+      "anchor": "0.55",
+      "claim": "Thresholds 0.20 and 0.55 with ambiguity assigned to the middle band",
+      "implementation": [
+        {
+          "file": "code/calibration.py",
+          "symbol": "band_counts",
+          "start": 103,
+          "end": 137
+        },
+        {
+          "file": "code/calibration.py",
+          "symbol": "sweep",
+          "start": 140,
+          "end": 155
+        }
+      ],
+      "qualification": "Aggregate analysis only. Empty or conflicting sets also go to the middle band. Lower cut sweep step 0.01 is a default."
+    },
+    {
+      "page": 13,
+      "anchor": "5% level",
+      "claim": "Site-specific prediction sets",
+      "implementation": [
+        {
+          "file": "code/calibration.py",
+          "symbol": "Sets.fit",
+          "start": 46,
+          "end": 64
+        },
+        {
+          "file": "code/calibration.py",
+          "symbol": "Sets.evaluate",
+          "start": 75,
+          "end": 100
+        },
+        {
+          "file": "code/calibration.py",
+          "symbol": "Scaling",
+          "start": 23,
+          "end": 35
+        }
+      ],
+      "qualification": "Engineering choices are absolute probability error, finite corrected order statistic, separate development logistic scaling and independent per-site calibration records. Recomputed after local fitting and frozen for each stress test."
+    },
+    {
+      "page": 13,
+      "anchor": "motion blur",
+      "claim": "Paired image perturbations and missing history",
+      "implementation": [
+        {
+          "file": "code/episodes.py",
+          "symbol": "photograph",
+          "start": 40,
+          "end": 60
+        },
+        {
+          "file": "code/evaluation.py",
+          "symbol": "Study.perturbations",
+          "start": 345,
+          "end": 364
+        }
+      ],
+      "qualification": "Defaults are horizontal nine-pixel blur, brightness factor 0.4, 15 degree rotation, JPEG quality 12. Device subset is observational. Missing field produces complete abstention."
+    },
+    {
+      "page": 13,
+      "anchor": "sample of 40",
+      "claim": "Blinded error review and adjudication",
+      "implementation": [
+        {
+          "file": "code/case_mix.py",
+          "symbol": "audit_sample",
+          "start": 176,
+          "end": 190
+        },
+        {
+          "file": "code/case_mix.py",
+          "symbol": "review_table",
+          "start": 193,
+          "end": 222
+        }
+      ],
+      "qualification": "Sampling uses a seeded ordering. Independent review must be supplied. Results prose also discusses all deferrals."
+    },
+    {
+      "page": 14,
+      "anchor": "1,258",
+      "claim": "Silent and visible windows, coverage, latency and safety criteria",
+      "implementation": [
+        {
+          "file": "code/windows.py",
+          "symbol": "criteria",
+          "start": 373,
+          "end": 385
+        },
+        {
+          "file": "code/windows.py",
+          "symbol": "rolling_deferrals",
+          "start": 355,
+          "end": 370
+        },
+        {
+          "file": "code/windows.py",
+          "symbol": "timing",
+          "start": 214,
+          "end": 235
+        },
+        {
+          "file": "code/windows.py",
+          "symbol": "burden",
+          "start": 238,
+          "end": 261
+        },
+        {
+          "file": "code/windows.py",
+          "symbol": "change",
+          "start": 411,
+          "end": 432
+        }
+      ],
+      "qualification": "Recorded events only. The two windows use independent resampling for median change. No causal conclusion."
+    },
+    {
+      "page": 15,
+      "anchor": "four-week washout",
+      "claim": "24 readers, three arms, 120 balanced lesions",
+      "implementation": [
+        {
+          "file": "code/readers.py",
+          "symbol": "validate",
+          "start": 65,
+          "end": 118
+        },
+        {
+          "file": "code/readers.py",
+          "symbol": "reader_report",
+          "start": 194,
+          "end": 215
+        },
+        {
+          "file": "code/readers.py",
+          "symbol": "paired_changes",
+          "start": 131,
+          "end": 169
+        }
+      ],
+      "qualification": "Bootstrap clusters by reader and uses mean reader differences. This resampling unit is an engineering choice."
+    },
+    {
+      "page": 15,
+      "anchor": "DeLong",
+      "claim": "AUC intervals, paired 2000 lesion bootstrap, calibration and net benefit from 0.05 to 0.45",
+      "implementation": [
+        {
+          "file": "code/discrimination.py",
+          "symbol": "delong",
+          "start": 149,
+          "end": 159
+        },
+        {
+          "file": "code/discrimination.py",
+          "symbol": "paired_bootstrap",
+          "start": 186,
+          "end": 214
+        },
+        {
+          "file": "code/discrimination.py",
+          "symbol": "calibration",
+          "start": 240,
+          "end": 251
+        },
+        {
+          "file": "code/discrimination.py",
+          "symbol": "decision_curve",
+          "start": 278,
+          "end": 301
+        }
+      ],
+      "qualification": "Normal interval clipped to the unit interval. Percentile bootstrap skips single-class draws and reports valid counts. Grid increment 0.01 is a default."
+    },
+    {
+      "page": 15,
+      "anchor": "skin type",
+      "claim": "Prespecified groups, descriptive disparity and clinical margins",
+      "implementation": [
+        {
+          "file": "code/evaluation.py",
+          "symbol": "Sample.detailed",
+          "start": 79,
+          "end": 94
+        },
+        {
+          "file": "code/case_mix.py",
+          "symbol": "disparity",
+          "start": 255,
+          "end": 271
+        },
+        {
+          "file": "code/readers.py",
+          "symbol": "paired_changes",
+          "start": 131,
+          "end": 169
+        },
+        {
+          "file": "code/windows.py",
+          "symbol": "change",
+          "start": 411,
+          "end": 432
+        }
+      ],
+      "qualification": "Skin-specific cuts and group definitions must be supplied independently. No inferred subgroup thresholds."
+    },
+    {
+      "page": 4,
+      "anchor": "per 1,000",
+      "claim": "Predictive values and deferral accounting",
+      "implementation": [
+        {
+          "file": "code/discrimination.py",
+          "symbol": "Counts.summary",
+          "start": 86,
+          "end": 101
+        },
+        {
+          "file": "code/discrimination.py",
+          "symbol": "Counts.transport",
+          "start": 103,
+          "end": 118
+        }
+      ],
+      "qualification": "Distinguish true-negative avoided biopsies and all deferrals. Transport assumes unchanged class conditional rates."
+    },
+    {
+      "page": 16,
+      "anchor": "Theorem 2",
+      "claim": "Equation (2) and two-cut rule",
+      "implementation": [
+        {
+          "file": "code/calibration.py",
+          "symbol": "appendix_harms",
+          "start": 158,
+          "end": 182
+        }
+      ],
+      "qualification": "The printed urgent term is p times deferral cost. The prose gives its complement. The printed equation omits the false-negative cost and contradicts the minimizer. Counterexample checked, optimality unverified."
+    },
+    {
+      "page": 16,
+      "anchor": "Theorem 3",
+      "claim": "Finite-sample rate for cuts",
+      "implementation": [
+        {
+          "file": "code/calibration.py",
+          "symbol": "calibration_rate",
+          "start": 185,
+          "end": 188
+        }
+      ],
+      "qualification": "Only the rate expression is evaluated. No constant or two-point precision guarantee inferred."
+    },
+    {
+      "page": 17,
+      "anchor": "Proposition 1",
+      "claim": "Loss drift term and Proposition 2 support dependence",
+      "implementation": [
+        {
+          "file": "code/calibration.py",
+          "symbol": "drift_bound",
+          "start": 196,
+          "end": 199
+        },
+        {
+          "file": "code/transfer.py",
+          "symbol": "support_sensitivity",
+          "start": 156,
+          "end": 185
+        }
+      ],
+      "qualification": "Evaluate supplied constants and empirical variability only. No proof or identification of the unknown rate constant."
+    },
+    {
+      "page": 17,
+      "anchor": "Theorem 1",
+      "claim": "Exchangeability and coverage degradation",
+      "implementation": [
+        {
+          "file": "code/calibration.py",
+          "symbol": "shift_bound",
+          "start": 191,
+          "end": 193
+        },
+        {
+          "file": "code/calibration.py",
+          "symbol": "Sets.evaluate",
+          "start": 75,
+          "end": 100
+        }
+      ],
+      "qualification": "Bound arithmetic and empirical coverage only. Exchangeability and clinical benefit are unverified."
+    },
+    {
+      "page": 19,
+      "anchor": "200 consecutive cases",
+      "claim": "Extended Data Table 2 monthly monitoring and rolling 0.85–1.15 slope limits",
+      "implementation": [
+        {
+          "file": "code/windows.py",
+          "symbol": "monthly",
+          "start": 305,
+          "end": 326
+        },
+        {
+          "file": "code/windows.py",
+          "symbol": "rolling_slopes",
+          "start": 329,
+          "end": 352
+        }
+      ],
+      "qualification": "Site-level consecutive interpretable binary scores. No actual logs supplied."
+    },
+    {
+      "page": 8,
+      "anchor": "review",
+      "claim": "Deferred cases, review delays and stage changes",
+      "implementation": [
+        {
+          "file": "code/windows.py",
+          "symbol": "safety",
+          "start": 264,
+          "end": 293
+        }
+      ],
+      "qualification": "Silent and visible counts are never pooled to infer recovery."
+    },
+    {
+      "page": 3,
+      "anchor": "median age",
+      "claim": "Baseline case mix and single-field discrimination",
+      "implementation": [
+        {
+          "file": "code/case_mix.py",
+          "symbol": "describe",
+          "start": 45,
+          "end": 80
+        },
+        {
+          "file": "code/case_mix.py",
+          "symbol": "balance_table",
+          "start": 83,
+          "end": 101
+        },
+        {
+          "file": "code/evaluation.py",
+          "symbol": "individual_fields",
+          "start": 161,
+          "end": 178
+        }
+      ],
+      "qualification": "Uses observed values only. Population characteristics cannot be verified without records."
+    },
+    {
+      "page": 10,
+      "anchor": "embeddings and the split definitions",
+      "claim": "Agreement-controlled lesion records, nine answers, image embeddings and supplied partitions",
+      "implementation": [
+        {
+          "file": "code/release.py",
+          "symbol": "Embeddings",
+          "start": 12,
+          "end": 40
+        },
+        {
+          "file": "code/registry.py",
+          "symbol": "joined_records",
+          "start": 278,
+          "end": 290
+        },
+        {
+          "file": "code/registry.py",
+          "symbol": "Registry.cohort_checks",
+          "start": 361,
+          "end": 396
+        },
+        {
+          "file": "code/episodes.py",
+          "symbol": "collate",
+          "start": 115,
+          "end": 131
+        },
+        {
+          "file": "code/alignment.py",
+          "symbol": "Alignment.__init__",
+          "start": 116,
+          "end": 134
+        },
+        {
+          "file": "code/fitting.py",
+          "symbol": "Training.__init__",
+          "start": 107,
+          "end": 124
+        },
+        {
+          "file": "code/evaluation.py",
+          "symbol": "Study.perturbations",
+          "start": 345,
+          "end": 364
+        }
+      ],
+      "qualification": "CSV and NPZ conventions and bias-free feature projection are engineering choices. Embeddings are fixed. No pixel pretraining or pixel perturbation can be verified from these records. Actual coding, eligibility fields and upstream encoder provenance remain unavailable."
+    }
+  ]
+}

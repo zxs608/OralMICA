@@ -1,0 +1,52 @@
+All tables are UTF-8 CSV with one header. Order is immaterial. Blank measurements are allowed only as indicated. Use opaque study codes and relative photo filenames. Use 1 and 0 for flags. Write no free text.
+
+Embedding directory
+Use four files in a single directory. These names and encodings are engineering choices. Preserve coded lesion keys exactly, including leading zeros. CSV row order and feature row order can differ.
+
+lesions.csv
+lesion,patient,site,quality,label,reference,treated,recurrence,days,resolved,cancer_free,agreement,skin,age_band,device
+
+history.csv
+lesion,age,sex,subsite,duration,change,pain,induration,exposure,previous
+
+splits.csv
+lesion,cohort,role
+
+embeddings.npz
+Use exactly two arrays. lesion is a one-dimensional Unicode array. embedding is a finite floating point matrix with one row per indexed lesion, in the same order as the Unicode array. Width comes from the matrix. Pickled objects, duplicate keys, duplicate visual inputs, unknown keys and all-zero vectors are rejected. An embedding may be absent for a record marked quality=0. All three tables must have the same unique lesion keys. No pretraining rows belong in the embedding directory. Keep rows with incomplete history and supply blanks for unavailable responses. Subgroup codes can be blank when undocumented.
+
+Raw photograph registry
+lesion,patient,site,cohort,role,photo,quality,label,reference,treated,recurrence,days,resolved,cancer_free,agreement,skin,age_band,device,age,sex,subsite,duration,change,pain,induration,exposure,previous
+
+One record per lesion. In raw photograph mode each photo must exist, including a retained photo that failed quality control. quality=1 denotes a usable index image or its accepted retake. Supply failure flags from acquisition records. The thresholds of the original quality system are unknown.
+days is the screened duration in days. The duration response may be blank and otherwise must match days. Do not supply previously treated or recurrent lesions. Histology uses reference histology and label malignant, inflammatory or dysplasia. A resolution reference uses resolution with all three follow-up flags true and an inflammatory label. No fixed minimum follow-up is inferred from a median. Dysplasia is counted separately.
+The nine answers start at age. Blank answers are retained. Numeric age is in years. The category vocabulary in registry.LEVELS is an engineering dictionary. Code skin and age_band using predeclared strata. Use phone for a phone camera.
+pretraining uses unlabelled with empty label and reference. Only A–D are consumed by training. development uses sites A–D with fit, scale, support or calibration. internal uses A–D. held uses E–F. external requires separate hospital codes. silent and visible identify prospective windows. These five evaluation cohorts accept support, calibration and test roles. The training split never supplies a test record. An independently reserved development support or calibration pool may be used at A–D. Later E–F windows may use held pools. Scaling, adaptation, calibration and evaluation are disjoint. Use at least 20 confirmed patients per class for the entire adaptation curve. The main analysis uses 10.
+
+Screening flow
+lesion,site,treated,recurrence,photographed,days,documented,confirmed
+documented records the presence of a questionnaire, including partially completed histories. Exclusions are counted in that header order.
+
+Development search
+temperature,shots,episodes,adjustment,batch,learning_rate,decay,calibration
+Each row is a candidate within Table 1 bounds. The grid is supplied by the researcher. Even batch and adapter sizes are required. Validation rotates A–D, reserving local support and calibration and ranking by mean AUC. This search rule is an engineering choice.
+
+Threshold strata
+skin,lower
+Supply independently chosen lower cuts before evaluation. No cuts are estimated on the test cohort.
+
+Encounter log
+event,window,site,month,sequence,label,scored,cause,probability,band,abstention,alert,already_ordered,latency_seconds,opened_seconds,decision_seconds,read_seconds,initial,final,tissue,review_days,biopsy_days,stage_changed
+One row per eligible encounter. Sequence orders encounters within site and window. Month starts at 1. Times are relative to presentation with upload treated as time zero. Reading time is a duration. Leave unobserved timings blank. Windows are silent and visible. Use defer, biopsy or urgent for recorded bands and decisions. Uncovered observations require a cause and blank score fields. A scored abstention requires a coded reason and biopsy band. Use label values from the registry. Stage changes are optional for malignant cases only. Rolling summaries use interpretable binary events per site, and the deferral audit separately uses consecutive recorded deferrals.
+
+Reader crossover
+reader,specialty,lesion,arm,period,day,label,referred,seconds
+Use specialist or general. Arms are unaided, score and assisted. Periods run from 1 to 3. Day is elapsed study time. Labels are binary flags with malignant equal to 1. Reading order and the 28-day washout are checked.
+
+Reference reread
+lesion,first,second
+Use binary reviewer labels.
+
+Error adjudication
+event,first,second,consensus,blinded
+Use coded findings. The audit includes all deferred malignancies and 40 sampled tissue-negative inflammatory cases. Reconstruct the sample using case_mix.audit_sample and the same seed locally. No case identifiers are written in aggregate reports.

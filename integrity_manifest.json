@@ -1,0 +1,156 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "All project files except this manifest. File names are relative to the project root.",
+  "files": [
+    {
+      "name": "NOTICE.txt",
+      "bytes": 1187,
+      "sha256": "9663f3e090c4b093190181449c9c77d2877443e2fba88609c471ac2c34d07645"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4237,
+      "sha256": "12541b1024925d669dbe86f09b899a0c541c44b1e8404d2d12cabf9a7d1d4c85"
+    },
+    {
+      "name": "claim_to_code.json",
+      "bytes": 21383,
+      "sha256": "263f664d13840109ecba958e50c0fc8a9075d9762d411374ced90e111780305d"
+    },
+    {
+      "name": "code/.dockerignore",
+      "bytes": 55,
+      "sha256": "a4dae4d682dff6d672aef0f176af0afeb85d305b2bf524e468d3a4d3896a8acf"
+    },
+    {
+      "name": "code/.pre-commit-config.yaml",
+      "bytes": 437,
+      "sha256": "e672093a8bfa9cf663e620d6d1567c7fbcb89566eb0ca2556252e4de6f6325bc"
+    },
+    {
+      "name": "code/Dockerfile",
+      "bytes": 166,
+      "sha256": "75bd15f5b714984495c220a044281b116d6865506818ac9ce8b1dc40ef645662"
+    },
+    {
+      "name": "code/alignment.py",
+      "bytes": 7218,
+      "sha256": "9cc560831a0acea41ffdc1d3bdbbc1220a7b84daa3e35a8713186ceb6be2c3da"
+    },
+    {
+      "name": "code/calibration.py",
+      "bytes": 5984,
+      "sha256": "a6b84fbf25ffe4acad5ce20d0f1615cb3506a47201c810e57d48599235d51b17"
+    },
+    {
+      "name": "code/case_mix.py",
+      "bytes": 9293,
+      "sha256": "0a298a542ec68cbe5a9920b10469aa6f9c7fefae1af99d33caa953a47c5688a9"
+    },
+    {
+      "name": "code/design.yaml",
+      "bytes": 399,
+      "sha256": "e0ac05986baa446911a0407cc6217ddf2eb1c36d6a7156e037c88abdfff0ece9"
+    },
+    {
+      "name": "code/discrimination.py",
+      "bytes": 10683,
+      "sha256": "076a416a205edb8f42d5cf4917b6c163ca9e3410ba8a5f1c95abde88fbe7cb8f"
+    },
+    {
+      "name": "code/environment.yml",
+      "bytes": 120,
+      "sha256": "b71ee95283b71a07c2da44d4d64c42d366fcc826cda7b10b549476c755eb9d7f"
+    },
+    {
+      "name": "code/episodes.py",
+      "bytes": 8632,
+      "sha256": "eae03484868ee144649be62a4113dc91d3f20252f8b837dba668f05306c673c2"
+    },
+    {
+      "name": "code/evaluation.py",
+      "bytes": 13890,
+      "sha256": "bd7b4363813a50dd71af40b70ac7cab864c089e8d1c00d5cc16a7b9f86c467a3"
+    },
+    {
+      "name": "code/fitting.py",
+      "bytes": 8800,
+      "sha256": "60a5b7531266b3137353c58ec5be3fe529d88521b3e20854c9671b846570468e"
+    },
+    {
+      "name": "code/parallel_pairs.py",
+      "bytes": 2387,
+      "sha256": "b2d514a5f9147d7046f7d84a4fbc5a6f1603ad1b689fa231b43eb4a6487679b2"
+    },
+    {
+      "name": "code/protocol.py",
+      "bytes": 4294,
+      "sha256": "4717b2882e5b2287638e61bba26e3ba708819a53c6ab5a3f8baef24e225dcdbb"
+    },
+    {
+      "name": "code/pyproject.toml",
+      "bytes": 144,
+      "sha256": "e6307cc7fb99c7a6abdca235a838ef558c4b3e3fe35ba01bb66bca6ba11f7cd5"
+    },
+    {
+      "name": "code/quality.txt",
+      "bytes": 53,
+      "sha256": "47394951e6307db47499a202b59b90271588cce8e4b9bdf1067647bfa8e42cfe"
+    },
+    {
+      "name": "code/readers.py",
+      "bytes": 8382,
+      "sha256": "8f3abf24a41aa36b1a9a6448b4fa14a83391986c4a0e39fd7bc36c035d27b1ab"
+    },
+    {
+      "name": "code/registry.py",
+      "bytes": 13887,
+      "sha256": "846a8b9466f8b10c0a043976640eaa08e3ac99d4bd29f14d6232c0b3703829a6"
+    },
+    {
+      "name": "code/release.py",
+      "bytes": 2170,
+      "sha256": "3d62dbca2d92f7b0aeec771692361e93f97af838e2a3f7e967a05fb343d76c80"
+    },
+    {
+      "name": "code/requirements.txt",
+      "bytes": 113,
+      "sha256": "801fccfe841bca5dbd397281d952baf50513f2419133c1ed72fe8a74b0bab6ba"
+    },
+    {
+      "name": "code/transfer.py",
+      "bytes": 6726,
+      "sha256": "4a5e6aed9a72613b0fbd76fc237355e1701e3d3f35203802694563267d9aeb15"
+    },
+    {
+      "name": "code/trials.py",
+      "bytes": 6472,
+      "sha256": "db6e91ca59ebb4e0c320160383359d67f51446f02b551aa1cc4642e9b31712f7"
+    },
+    {
+      "name": "code/ulcer.py",
+      "bytes": 4760,
+      "sha256": "65761e08101cdeba21d4dfd85e0355d1bb47c57a035d98f1d8d08acc22bede73"
+    },
+    {
+      "name": "code/windows.py",
+      "bytes": 15696,
+      "sha256": "31f5c7bf0587691027eb8e6f28a1c95ac1017b6b82675b94ca2ed4c989256b6f"
+    },
+    {
+      "name": "dataset_urls.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "tables.txt",
+      "bytes": 5503,
+      "sha256": "8347ae6f4b36652b26ba7381ad336a4c8085c3e811c8534196cb486d98e21b56"
+    },
+    {
+      "name": "verification_report.json",
+      "bytes": 1228,
+      "sha256": "b4143bfe3179c6044ebdcb72a45b5d588dbd7bd99253f7a3dd05e397110dd61e"
+    }
+  ]
+}

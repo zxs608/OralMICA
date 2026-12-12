@@ -1,0 +1,25 @@
+published:
+  temperature: 0.07
+  shots: 10
+  episodes: 5
+  adjustment: 384
+  batch: 96
+  learning_rate: 0.0003
+  decay: 0.02
+  calibration: 260
+  lower: 0.20
+  upper: 0.55
+  alpha: 0.05
+  bootstrap: 2000
+engineering:
+  side: 224
+  width: 32
+  inner_rate: 0.1
+  inner_steps: 1
+  alignment_weight: 1.0
+  seed: 173
+  pretrain_epochs: 1
+  mode: paired
+  precision: float32
+  workers: 0
+  pretrain: true

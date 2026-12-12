@@ -1,0 +1,40 @@
+{
+  "status": "PARTIALLY_VERIFIED",
+  "scope": "Source correspondence, mathematical checks and package integrity. No study performance estimates.",
+  "source_audit": {
+    "status": "PASS",
+    "page_anchors_verified": 28,
+    "code_targets_resolved": 79
+  },
+  "checks": [
+    {
+      "task": "Command interface and configuration loading",
+      "status": "PASS"
+    },
+    {
+      "task": "Equation (1) closed form for orthogonal unit vectors at the published temperature",
+      "status": "PASS"
+    },
+    {
+      "task": "Consistency of printed equation (2) with Theorem 2",
+      "status": "FAIL",
+      "detail": "The urgent term in the printed equation can minimize harm below the lower cut, where the theorem specifies deferral."
+    },
+    {
+      "task": "Original cohort training and study performance",
+      "status": "BLOCKED",
+      "detail": "Access to the study records and original partition files requires a data-use agreement."
+    }
+  ],
+  "quality": {
+    "mypy --strict .": "PASS",
+    "ruff check .": "PASS",
+    "black --check .": "PASS",
+    "isort --check-only .": "PASS"
+  },
+  "integrity": {
+    "python_files": 16,
+    "lines_with_letters_or_digits": 3128,
+    "unique_function_bodies": 203
+  }
+}

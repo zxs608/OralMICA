@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pairs-style
+        name: Check formatting
+        language: system
+        entry: black --check
+        types: [python]
+      - id: pairs-lint
+        name: Check imports and expressions
+        language: system
+        entry: ruff check
+        types: [python]
+      - id: pairs-types
+        name: Check types
+        language: system
+        entry: mypy --strict
+        types: [python]

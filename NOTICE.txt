@@ -1,0 +1,15 @@
+Scientific source
+Separating inflammatory from malignant oral ulceration through meta-learned contrastive image-text alignment
+The Oral Ulcer Triage Consortium. Research manuscript, 24 pages. Manuscript rights remain with the rights holders. No rights to patient material are conveyed.
+
+No source files or weights from the announced research repository were incorporated. No third-party library is vendored. The referenced packages remain under their respective terms. Retain all notices supplied in their distributions, including bundled components when redistributing a runtime.
+
+PyTorch and torchvision — BSD family
+NumPy — BSD and bundled component licenses
+SciPy — BSD and bundled component licenses
+scikit-learn — BSD 3-Clause
+Pillow — MIT-CMU
+OmegaConf — BSD 3-Clause
+Black, isort, mypy and Ruff — see their respective distributions
+
+The paper references contrastive visual learning in references 63–65, conformal methods in 49–50 and decision curve analysis in 66. The specific implementations and unspecified defaults in this package are independent engineering choices. No publication or redistribution license for the manuscript or private data is inferred.
